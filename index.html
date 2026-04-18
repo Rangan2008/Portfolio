@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangan Das | Portfolio</title>
+    <meta name="description" content="Brutalist-style developer portfolio for Rangan Das.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async></script>
+</head>
+<body>
+    <div class="preloader" id="preloader" role="status" aria-live="polite">
+        <div class="preloader-content">
+            <div class="preloader-geometric">
+                <div class="geometric-ring"></div>
+                <div class="geometric-square"></div>
+                <div class="geometric-pulse"></div>
+            </div>
+            
+            <div class="preloader-text">
+                <h1 class="preloader-title">Rangan Das</h1>
+                <div class="preloader-stage">
+                    <span class="stage-label">Initializing...</span>
+                </div>
+            </div>
+            
+            <div class="preloader-progress">
+                <div class="progress-track">
+                    <div class="progress-fill" id="preloaderProgress"></div>
+                </div>
+                <div class="progress-stats">
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                    <span class="progress-label">Loading</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="dev-overlay" id="devOverlay" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+        <nav class="navbar shell">
+            <a class="brand" href="#top">Rangan Das.</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-action-item">
+                    <button class="btn outline small theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>
+                    </button>
+                </li>
+                <li class="nav-action-item">
+                    <a class="btn accent small" href="#" id="resumeDownload">RESUME</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions" id="navActions">
+                <button class="btn outline small theme-toggle" id="themeToggleDesktop" aria-label="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5" fill="currentColor"/><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>
+                </button>
+                <a class="btn accent small" href="#" id="resumeDownloadDesktop">RESUME</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero shell reveal" id="hero" data-dev-label="// hero-section" aria-labelledby="hero-title">
+            <div class="hero-left">
+                <p class="status-tag">AVAILABLE FOR WORK & COLLABORATIONS</p>
+                <h1 id="hero-title">I Build<br><span class="accent-text">Real Life</span><br>Solutions</h1>
+                <p class="subtitle" id="heroRole">BCA Student | Full Stack Developer | AI Enthusiast</p>
+                <p class="hero-description" id="profileSummary"></p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn dark">VIEW PROJECTS</a>
+                    <a href="#contact" class="btn outline">GET IN TOUCH</a>
+                </div>
+
+                <div class="stat-grid" id="stats"></div>
+            </div>
+
+            <div class="hero-right">
+                <article class="code-card" aria-label="Developer intro code card">
+                    <div class="code-card-top">
+                        <span></span>
+                        <p>intro.js</p>
+                    </div>
+                    <pre><code id="typedCode"></code></pre>
+                    <p class="name-tag">@rangandas.dev</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section shell reveal" id="about" data-dev-label="// about-section">
+            <div class="section-head">
+                <h2>ABOUT ME</h2>
+                <p>Intentional engineering with execution speed.</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-copy">
+                    <p id="aboutText"></p>
+                    <div class="mind-stack" id="mindStack"></div>
+                </div>
+
+                <div class="persona-grid" id="personaGrid"></div>
+            </div>
+
+            <div class="education-grid" id="education"></div>
+        </section>
+
+        <section class="section shell reveal" id="skills" data-dev-label="// tech-stack-section">
+            <div class="section-head">
+                <h2>TECH STACK</h2>
+                <p>Tools I use to build scalable solutions</p>
+            </div>
+            <div class="tech-grid" id="skillsGrid"></div>
+        </section>
+
+        <section class="section shell reveal" id="projects" data-dev-label="// projects-section">
+            <div class="section-head">
+                <h2>PROJECTS</h2>
+                <p>A structured showcase of products, features, and engineering decisions.</p>
+            </div>
+            <div class="scroll-stack-scroller projects-stack" id="projectsStack">
+                <div class="scroll-stack-inner projects-stack-inner projects-grid" id="projectsGrid"></div>
+                <div class="scroll-stack-end" id="projectsStackEnd"></div>
+            </div>
+        </section>
+
+        <section class="section shell reveal" id="experience" data-dev-label="// experience-section">
+            <div class="section-head">
+                <h2>EXPERIENCE</h2>
+                <p>Building systems in real environments.</p>
+            </div>
+            <div class="timeline" id="experienceTimeline"></div>
+        </section>
+
+        <section class="section shell reveal" id="highlights" data-dev-label="// achievements-section">
+            <div class="section-head">
+                <h2>ACHIEVEMENTS & CERTIFICATIONS</h2>
+                <div class="highlights-stats" id="highlightsStats"></div>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlights-column">
+                    <h3>Achievements</h3>
+                    <div class="card-list" id="achievementsList"></div>
+                </div>
+                <div class="highlights-column">
+                    <h3>Certifications</h3>
+                    <div class="card-list" id="certificationsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shell reveal" id="contact" data-dev-label="// contact-section">
+            <div class="section-head">
+                <h2>CONTACT</h2>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <h3>Let's Build Something Great</h3>
+                            <span class="availability-badge">
+                                <span class="status-dot"></span>
+                                Available for Opportunities
+                            </span>
+                        </div>
+                        
+                        <p class="contact-description">
+                            Open to internships, collaborations, freelance work, and innovative projects.
+                        </p>
+
+                        <div class="contact-items">
+                            <a href="mailto:ranganiem23@gmail.com" class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <div class="contact-text">
+                                    <span class="contact-label">Email</span>
+                                    <span class="contact-value">ranganiem23@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="tel:+919433903038" class="contact-item">
+                                <span class="contact-icon">📱</span>
+                                <div class="contact-text">
+                                    <span class="contact-label">Phone</span>
+                                    <span class="contact-value">+91-9433903038</span>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/Rangan2008" target="_blank" rel="noreferrer" class="contact-item">
+                                <span class="contact-icon">💻</span>
+                                <div class="contact-text">
+                                    <span class="contact-label">GitHub</span>
+                                    <span class="contact-value">Rangan2008</span>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/rangandas2008" target="_blank" rel="noreferrer" class="contact-item">
+                                <span class="contact-icon">🔗</span>
+                                <div class="contact-text">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span class="contact-value">rangandas2008</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <p class="contact-note">
+                            📬 Response within 24 hours
+                        </p>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn dark" id="submitBtn">SEND MESSAGE</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer shell">
+        <div class="footer-meta">
+            <p>© <span id="year"></span> Rangan Das | Portfolio</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://www.linkedin.com/in/rangandas2008/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6.94 8.2v9.33H3.84V8.2h3.1zM7.14 5.33A1.8 1.8 0 1 1 3.55 5.3a1.8 1.8 0 0 1 3.59.03zM20.46 12.2v5.33h-3.1v-4.9c0-1.24-.44-2.08-1.56-2.08-.85 0-1.36.57-1.58 1.13-.08.2-.1.48-.1.76v5.09h-3.1s.04-8.25 0-9.33h3.1v1.32c.41-.64 1.15-1.56 2.79-1.56 2.04 0 3.56 1.33 3.56 4.24z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/ranganghs2008/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.9A3.85 3.85 0 0 0 3.9 7.75v8.5A3.85 3.85 0 0 0 7.75 20.1h8.5a3.85 3.85 0 0 0 3.85-3.85v-8.5a3.85 3.85 0 0 0-3.85-3.85h-8.5zm9.18 1.56a1.11 1.11 0 1 1 0 2.22 1.11 1.11 0 0 1 0-2.22zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2z"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100093151997913" target="_blank" rel="noreferrer" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M13.5 21v-7h2.35l.35-2.73H13.5V9.53c0-.8.22-1.34 1.37-1.34h1.46V5.74c-.25-.03-1.1-.1-2.1-.1-2.08 0-3.5 1.26-3.5 3.58v2.05H8.4V14h2.33v7h2.77z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="resume-modal" id="resumeModal" aria-hidden="true">
+        <div class="resume-backdrop" data-resume-close></div>
+        <div class="resume-panel" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+            <div class="resume-panel-top">
+                <div>
+                    <p class="resume-kicker">Interactive Resume</p>
+                    <h2 id="resumeTitle">Rangan Das</h2>
+                </div>
+                <button type="button" class="resume-close" data-resume-close aria-label="Close resume preview">CLOSE</button>
+            </div>
+
+            <div class="resume-grid">
+                <section class="resume-preview">
+                    <header class="resume-header">
+                        <p class="resume-role" id="resumeRolePreview"></p>
+                        <p class="resume-contact-line" id="resumeContactLine"></p>
+                    </header>
+
+                    <div class="resume-block">
+                        <h3>Summary</h3>
+                        <p id="resumeSummaryPreview"></p>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3>Skills</h3>
+                        <div class="resume-tags" id="resumeSkillsPreview"></div>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3>Experience</h3>
+                        <div id="resumeExperiencePreview"></div>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3>Education</h3>
+                        <div id="resumeEducationPreview"></div>
+                    </div>
+                </section>
+
+                <aside class="resume-side">
+                    <div class="resume-action-card">
+                        <h3>Download Resume PDF</h3>
+                        <p>Get the latest copy of my resume as a PDF file.</p>
+                        <button type="button" class="btn dark resume-download-btn" id="resumeDownloadConfirm">DOWNLOAD PDF</button>
+                    </div>
+
+                    <div class="resume-contact-card">
+                        <h3>Get in Touch</h3>
+                        <p>Open for internships, freelance work, and collaborative projects.</p>
+                        <a id="resumeEmailLink" href="#"></a>
+                        <a id="resumePhoneLink" href="#"></a>
+                        <div class="resume-contact-actions">
+                            <a class="btn outline small" href="mailto:ranganiem23@gmail.com">EMAIL ME</a>
+                            <a class="btn outline small" href="#contact">CONTACT FORM</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
