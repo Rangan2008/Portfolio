@@ -284,6 +284,23 @@ When I'm not coding, you'll find me exploring new ideas, improving my problem-so
 ],
             github: "https://github.com/Rangan2008/SignLanguage-Webpage",
             live: "#"
+        },
+        {
+            title: "AetherType",
+            theme: ["#9b59b6", "#3498db"],
+            labels: ["Gesture Control", "AI", "Input System"],
+            stack: ["Python", "TensorFlow", "JavaScript", "Hand Tracking"],
+            description:
+                "AetherType is a gesture-based text input system that lets users type using hand movements instead of a keyboard, powered by real-time hand tracking and predictive text.",
+            features: [
+                "Real-time hand gesture detection and tracking",
+                "Gesture-to-character mapping system",
+                "AI-powered predictive text suggestions",
+                "Multi-gesture keyboard interface",
+                "Accessibility-focused input alternative"
+            ],
+            github: "https://github.com/Rangan2008/AetherType",
+            live: "https://aethertype-one.vercel.app/"
         }
     ],
     achievements: [
@@ -621,7 +638,8 @@ const imageMap = {
     "Driver Safety Mechanism": "Images/Driver Safety Mechanism.jpg",
     "Weather App": "Images/Weather App.jpg",
     "Scientific Calculator App": "Images/Scientific Calculator.jpg",
-    "Langify": "Images/Langify.jpg"
+    "Langify": "Images/Langify.jpg",
+    "AetherType": "Images/AetherType.jpg"
 };
 
 function renderProjects() {
